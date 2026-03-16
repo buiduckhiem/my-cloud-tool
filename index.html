@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <title>Công cụ Xử lý Ảnh Miễn phí</title>
+    <style>
+        body { font-family: sans-serif; text-align: center; padding: 50px; background: #f4f4f4; }
+        .container { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); display: inline-block; }
+        canvas { display: none; }
+        #downloadBtn { display: none; margin-top: 20px; padding: 10px 20px; background: #28a745; color: white; border: none; cursor: pointer; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Công cụ Làm mờ Ảnh cho Cộng đồng</h2>
+        <p>Chọn một tấm ảnh, chúng tôi sẽ xử lý ngay tại máy bạn!</p>
+        <input type="file" id="upload" accept="image/*"><br>
+        <canvas id="canvas"></canvas>
+        <button id="downloadBtn">Tải ảnh đã xử lý về</button>
+    </div>
+
+    <script>
+        const upload = document.getElementById('upload');
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        upload.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            const reader = new FileReader();
+            reader.onload = (event) => {
+                const img = new Image();
+                img.onload = () => {
+                    canvas.width = img.width;
+                    canvas.height = img.height;
+                    // Xử lý: Vẽ ảnh và làm mờ
+                    ctx.filter = 'blur(5px)'; 
+                    ctx.drawImage(img, 0, 0);
+                    downloadBtn.style.display = 'inline-block';
+                };
+                img.src = event.target.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const link = document.createElement('a');
+            link.download = 'anh-da-xu-ly.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        });
+    </script>
+</body>
+</html>
